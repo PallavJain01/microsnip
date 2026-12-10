@@ -11,7 +11,7 @@ use windows_sys::Win32::{
   },
   System::LibraryLoader::GetModuleHandleW,
   UI::{
-    Input::KeyboardAndMouse::{ReleaseCapture, SetCapture, VK_ESCAPE},
+    Input::KeyboardAndMouse::{ReleaseCapture, SetActiveWindow, SetCapture, SetFocus, VK_ESCAPE},
     WindowsAndMessaging::{
       CREATESTRUCTW, CS_HREDRAW, CS_VREDRAW, CreateWindowExW, DefWindowProcW, DestroyWindow,
       DispatchMessageW, GWLP_USERDATA, GetMessageW, GetWindowLongPtrW, IDC_CROSS, LoadCursorW, MSG,
@@ -294,8 +294,10 @@ pub fn select_region(screenshot: &Screenshot) -> Result<Option<Selection>> {
     }
 
     ShowWindow(hwnd, SW_SHOW);
-    UpdateWindow(hwnd);
     SetForegroundWindow(hwnd);
+    SetActiveWindow(hwnd);
+    SetFocus(hwnd);
+    UpdateWindow(hwnd);
 
     let mut message: MSG = zeroed();
 
