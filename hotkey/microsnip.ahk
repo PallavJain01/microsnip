@@ -2,7 +2,7 @@
 #SingleInstance Force
 
 #+s::{
-    exe := A_ScriptDir "microsnip.exe"
+    exe := A_ScriptDir "\microsnip.exe"
 
     if FileExist(exe) {
         Run('"' exe '"')
